@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+    <link rel="stylesheet" href="style.css">
+<head>
+    <title>Contact</title>
+</head>
+<body>
+    <nav>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="services.html">Services</a>
+  <a href="contact.html">Contact</a>
+  <a href="admin.html">Admin</a>
+  <a href="login.html">Login</a>
+</nav>
+
+<h2>Contact Form</h2>
+
+<form id="contactForm">
+    <input type="text" placeholder="Name" id="name" required><br>
+    <input type="email" placeholder="Email" id="email" required><br>
+    <textarea placeholder="Message" id="message"></textarea><br>
+    <button type="submit">Submit</button>
+</form>
+
+<script>
+document.getElementById("contactForm").addEventListener("submit", async function(e){
+    e.preventDefault();
+
+    const data = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        message: document.getElementById("message").value
+    };
+
+    await fetch("http://localhost:3000/api/data", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(data)
+    });
+
+    alert("Submitted!");
+});
+</script>
+
+</body>
+</html>
